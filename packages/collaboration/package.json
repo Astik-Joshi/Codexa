@@ -1,0 +1,29 @@
+{
+  "name": "@codexa/collaboration",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "eslint . --ext .ts"
+  },
+  "dependencies": {
+    "yjs": "^13.6.10",
+    "y-websocket": "latest",
+    "ws": "^8.18.0",
+    "uuid": "^9.0.1",
+    "ioredis": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.0",
+    "@types/uuid": "^9.0.8",
+    "@types/node": "^20.14.9",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.2"
+  }
+}

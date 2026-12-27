@@ -1,0 +1,30 @@
+name: Codexa CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @codexa/shared build
+      - run: pnpm --filter @codexa/api exec prisma generate
+      - run: pnpm --filter @codexa/api build
+      - run: pnpm --filter @codexa/collaboration build
+      - run: pnpm --filter @codexa/execution build
+      - run: pnpm --filter @codexa/frontend build
+      - run: pnpm --filter @codexa/api test
+      - run: pnpm --filter @codexa/collaboration test
+      - run: pnpm --filter @codexa/execution test

@@ -1,0 +1,26 @@
+{
+  "name": "codexa",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "workspaces": {
+    "packages": [
+      "packages/frontend",
+      "packages/api",
+      "packages/collaboration",
+      "packages/execution",
+      "packages/shared"
+    ]
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "test": "turbo test",
+    "lint": "turbo lint"
+  },
+  "dependencies": {
+    "turbo": "^2.11.17"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String          @id @default(uuid())
+  email       String        @unique
+  name        String?
+  password    String?
+  role        UserRole      @default(user)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  documents      Document[]
+  collaborations DocumentCollaborator[] @relation("userCollaborations")
+  ownedWorkspaces Workspace[]            @relation("ownedWorkspaces")
+  workspaceMembers WorkspaceMember[]      @relation("workspaceMemberships")
+  executions     Execution[]
+}
+
+enum UserRole {
+  anonymous
+  user
+  admin
+  superadmin
+}
+
+enum CollaborationPermission {
+  read
+  write
+  admin
+}
+
+enum ExecuteLanguage {
+  javascript
+  python
+  typescript
+  go
+  rust
+}
+
+enum ExecutionStatus {
+  pending
+  running
+  completed
+  failed
+  cancelled
+}
+
+model Document {
+  id          String          @id @default(uuid())
+  title       String
+  description String?
+  isPrivate   Boolean       @default(false)
+  ownerId     String
+  workspaceId String?
+  yjsState    Bytes?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  owner        User   @relation(fields: [ownerId], references: [id])
+  workspace    Workspace? @relation(fields: [workspaceId], references: [id])
+  collaborators DocumentCollaborator[] @relation("documentCollaborators")
+  executions   Execution[]
+}
+
+model DocumentCollaborator {
+  id          String          @id @default(uuid())
+  documentId  String
+  userId      String
+  permission  CollaborationPermission @default(write)
+  joinedAt    DateTime      @default(now())
+
+  document    Document      @relation(fields: [documentId], references: [id], name: "documentCollaborators")
+  user        User          @relation(fields: [userId], references: [id], name: "userCollaborations")
+
+  @@unique([documentId, userId])
+}
+
+model Execution {
+  id            String          @id @default(uuid())
+  userId        String
+  documentId    String?
+  language      ExecuteLanguage
+  code          String
+  version       String?
+  stdin         String        @default("")
+  timeout       Int           @default(5000)
+  memoryLimit   Int           @default(256)
+  status        ExecutionStatus @default(pending)
+  output        String?
+  error         String?
+  startedAt     DateTime?
+  completedAt   DateTime?
+  createdAt     DateTime      @default(now())
+
+  user          User            @relation(fields: [userId], references: [id])
+  document      Document?       @relation(fields: [documentId], references: [id])
+}
+
+// ==========================================
+// Phase 2: Workspace Models
+// ==========================================
+
+model Workspace {
+  id          String          @id @default(uuid())
+  name        String
+  description String?
+  isPublic    Boolean       @default(false)
+  ownerId     String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  owner       User          @relation(fields: [ownerId], references: [id], name: "ownedWorkspaces")
+  members     WorkspaceMember[] @relation("workspaceMembers")
+  documents   Document[]
+}
+
+enum WorkspaceRole {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+model WorkspaceMember {
+  id          String        @id @default(uuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole @default(MEMBER)
+  joinedAt    DateTime      @default(now())
+
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], name: "workspaceMembers")
+  user        User          @relation(fields: [userId], references: [id], name: "workspaceMemberships")
+
+  @@unique([workspaceId, userId])
+}

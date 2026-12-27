@@ -1,0 +1,6 @@
+packages:
+  - packages/frontend
+  - packages/api
+  - packages/collaboration
+  - packages/execution
+  - packages/shared

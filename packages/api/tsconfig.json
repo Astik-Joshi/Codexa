@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "noEmit": false,
+    "baseUrl": ".",
+    "rootDirs": ["./src"],
+    "paths": {
+      "@codexa/shared/schemas": ["../shared/dist/schemas"],
+      "@codexa/shared/types": ["../shared/dist/types"]
+    }
+  },
+  "include": [
+    "src/**/*"
+  ]
+}
