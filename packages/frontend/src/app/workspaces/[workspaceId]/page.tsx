@@ -4,123 +4,121 @@ import { useEffect, useState, FormEvent } from "react"
 import Link from "next/link"
 import { useParams, useRouter } from "next/navigation"
 import { api } from "@/lib/api"
+import { ShareDialog } from "./documents/[documentId]/share-dialog"
 
-export default function WorkspaceDetailPage() {
+interface WorkspaceDocument {
+  id: string
+  title: string
+  description?: string
+  isPrivate: boolean
+}
+
+export default function WorkspacePage() {
   const params = useParams<{ workspaceId: string }>()
-  const router = useRouter()
   const workspaceId = params.workspaceId
+  const router = useRouter()
 
-  const [workspace, setWorkspace] = useState<{
-    id: string
-    name: string
-    description: string | null
-    members: Array<{ id: string; userId: string; role: string }>
-  } | null>(null)
-  const [documents, setDocuments] = useState<
-    Array<{ id: string; title: string; isPrivate: boolean; updatedAt: string }>
-  >([])
-  const [docTitle, setDocTitle] = useState("")
+  const [documents, setDocuments] = useState<WorkspaceDocument[]>([])
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [openShare, setOpenShare] = useState(false)
+  const [newTitle, setNewTitle] = useState("")
 
   useEffect(() => {
-    Promise.all([
-      api.workspaces.get(workspaceId),
-      api.documents.listByWorkspace(workspaceId),
-    ])
-      .then(([wsRes, docRes]) => {
-        setWorkspace(wsRes.workspace)
-        setDocuments(docRes.documents)
-      })
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load workspace"))
+    api.documents
+      .listByWorkspace(workspaceId)
+      .then((res: any) => setDocuments(res.documents || []))
+      .catch((err: unknown) =>
+        setError(err instanceof Error ? err.message : "Failed to load documents")
+      )
+      .finally(() => setLoading(false))
   }, [workspaceId])
 
-  async function handleCreateDoc(e: FormEvent) {
+  async function handleCreate(e: FormEvent) {
     e.preventDefault()
-    if (!docTitle.trim()) return
+    const nameTrimmed = newTitle.trim()
+    if (!nameTrimmed) return
+    setError(null)
     try {
-      const res = await api.documents.create(workspaceId, { title: docTitle })
-      setDocTitle("")
-      router.push(`/editor/${res.document.id}`)
-    } catch (err) {
+      const res: any = await api.documents.create(workspaceId, { title: nameTrimmed })
+      router.push(`/workspaces/${workspaceId}/documents/${res.document.id}`)
+    } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to create document")
     }
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
-      <header className="border-b border-[#30363d] px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3 text-sm">
-          <Link href="/dashboard" className="text-[#8b949e] hover:text-white">
-            Workspaces
-          </Link>
-          <span className="text-[#30363d]">/</span>
-          <span className="font-medium text-white">{workspace?.name || "Loading..."}</span>
+    <main className="min-h-screen bg-background text-foreground">
+      <header className="border-b border-border px-6 py-4 flex items-center justify-between">
+        <Link href="/dashboard" className="font-mono text-lg font-semibold text-primary">
+          Codexa
+        </Link>
+        <div className="flex items-center gap-2">
+          <form onSubmit={handleCreate} className="flex gap-2">
+            <input
+              type="text"
+              placeholder="New document..."
+              value={newTitle}
+              onChange={(e) => setNewTitle(e.target.value)}
+              className="rounded-md border border-border bg-background px-3 py-1.5 text-sm text-foreground focus:border-primary focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={loading || !newTitle.trim()}
+              className="rounded-md border border-border bg-background px-3 py-1.5 text-xs text-foreground hover:text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Create
+            </button>
+          </form>
+          <span className="text-border">/</span>
+          <span className="font-mono text-sm text-foreground">{workspaceId}</span>
         </div>
+        <button
+          onClick={() => setOpenShare(true)}
+          className="rounded-md border border-border bg-background px-3 py-1.5 text-xs text-foreground hover:text-primary transition-colors"
+        >
+          Share
+        </button>
       </header>
 
-      <div className="mx-auto max-w-5xl px-6 py-8 space-y-8">
-        {error && (
-          <div className="rounded-md border border-[#f85149]/40 bg-[#f85149]/10 px-4 py-2 text-sm text-[#f85149]">
+      <div className="mx-auto max-w-5xl px-6 py-10">
+        {loading ? (
+          <p className="text-sm text-[hsl(var(--muted-soft))]">Loading documents...</p>
+        ) : error ? (
+          <div className="rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive">
             {error}
           </div>
-        )}
-
-        <form
-          onSubmit={handleCreateDoc}
-          className="rounded-lg border border-[#30363d] bg-[#161b22] p-4 flex gap-3"
-        >
-          <input
-            type="text"
-            required
-            value={docTitle}
-            onChange={(e) => setDocTitle(e.target.value)}
-            placeholder="New file name (e.g. main.ts)"
-            className="flex-1 rounded-md border border-[#30363d] bg-[#0d1117] px-3 py-2 text-sm text-white focus:border-[#58a6ff] focus:outline-none"
-          />
-          <button
-            type="submit"
-            className="rounded-md bg-[#1f6feb] px-4 py-2 text-sm font-medium text-white hover:bg-[#388bfd] transition-colors"
-          >
-            New Document
-          </button>
-        </form>
-
-        <section className="space-y-3">
-          <h2 className="text-lg font-medium text-white">Documents</h2>
-          {documents.length === 0 ? (
-            <p className="text-sm text-[#8b949e]">No documents in this workspace yet.</p>
-          ) : (
-            <div className="divide-y divide-[#30363d] rounded-lg border border-[#30363d] bg-[#161b22]">
-              {documents.map((doc) => (
-                <Link
-                  key={doc.id}
-                  href={`/editor/${doc.id}`}
-                  className="flex items-center justify-between px-4 py-3 hover:bg-[#1c2128] transition-colors"
-                >
-                  <span className="font-mono text-sm text-white">{doc.title}</span>
-                  <span className="text-xs text-[#8b949e]">Open in Editor →</span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {workspace && (
-          <section className="space-y-3">
-            <h2 className="text-lg font-medium text-white">Members ({workspace.members.length})</h2>
-            <div className="divide-y divide-[#30363d] rounded-lg border border-[#30363d] bg-[#161b22]">
-              {workspace.members.map((m) => (
-                <div key={m.id} className="flex items-center justify-between px-4 py-2.5 text-sm">
-                  <span className="font-mono text-xs text-[#8b949e]">{m.userId}</span>
-                  <span className="rounded border border-[#30363d] px-2 py-0.5 text-xs text-[#58a6ff]">
-                    {m.role}
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {documents.map((doc) => (
+              <Link
+                key={doc.id}
+                href={`/workspaces/${workspaceId}/documents/${doc.id}`}
+                className="rounded-lg border border-border bg-background p-4 border-border hover:border-primary transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <h2 className="font-medium text-foreground">{doc.title}</h2>
+                  <span className="rounded border border-border px-2 py-0.5 text-[10px] text-[hsl(var(--muted-soft))]">
+                    {doc.isPrivate ? "Private" : "Public"}
                   </span>
                 </div>
-              ))}
-            </div>
-          </section>
+                {doc.description && (
+                  <p className="mt-2 text-xs text-[hsl(var(--muted-soft))] line-clamp-2">
+                    {doc.description}
+                  </p>
+                )}
+              </Link>
+            ))}
+            {documents.length === 0 && (
+              <p className="text-sm text-[hsl(var(--muted-soft))] col-span-full">
+                No documents yet. Create your first document above!
+              </p>
+            )}
+          </div>
         )}
       </div>
+
+      {openShare && <ShareDialog workspaceId={workspaceId} onClose={() => setOpenShare(false)} />}
     </main>
   )
 }

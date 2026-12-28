@@ -3,7 +3,7 @@
   "compilerOptions": {
     "outDir": "./dist",
     "noEmit": false,
-    "baseUrl": ".",
+    "rootDir": "./src",
     "rootDirs": ["./src"],
     "paths": {
       "@codexa/shared/schemas": ["../shared/dist/schemas"],

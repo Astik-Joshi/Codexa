@@ -1,6 +1,7 @@
 import "dotenv/config"
 import { PrismaClient } from "@prisma/client"
 import { redis } from "./lib/redis"
+import { validateEnvOrExit } from "./lib/env"
 import { createApp } from "./app"
 import { SessionService } from "./services/session.service"
 import { AuthService } from "./services/auth.service"
@@ -8,6 +9,10 @@ import { WorkspaceRepository } from "./repositories/workspace.repository"
 import { WorkspaceService } from "./services/workspace.service"
 import { DocumentRepository } from "./repositories/document.repository"
 import { DocumentService } from "./services/document.service"
+import { CommentRepository } from "./repositories/comment.repository"
+import { CommentService } from "./services/comment.service"
+
+validateEnvOrExit()
 
 const prisma = new PrismaClient()
 const sessionService = new SessionService(redis.getClient())
@@ -16,11 +21,14 @@ const workspaceRepo = new WorkspaceRepository(prisma)
 const workspaceService = new WorkspaceService(workspaceRepo)
 const documentRepo = new DocumentRepository(prisma)
 const documentService = new DocumentService(documentRepo, workspaceRepo)
+const commentRepo = new CommentRepository(prisma)
+const commentService = new CommentService(commentRepo, documentService, documentRepo)
 
 export const app = createApp({
   authService,
   workspaceService,
   documentService,
+  commentService,
   isTokenRevoked: (tokenId) => sessionService.isTokenRevoked(tokenId),
 })
 

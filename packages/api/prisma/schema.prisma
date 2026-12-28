@@ -21,6 +21,7 @@ model User {
   ownedWorkspaces Workspace[]            @relation("ownedWorkspaces")
   workspaceMembers WorkspaceMember[]      @relation("workspaceMemberships")
   executions     Execution[]
+  comments       Comment[]
 }
 
 enum UserRole {
@@ -67,6 +68,23 @@ model Document {
   workspace    Workspace? @relation(fields: [workspaceId], references: [id])
   collaborators DocumentCollaborator[] @relation("documentCollaborators")
   executions   Execution[]
+  comments     Comment[]
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  content    String
+  documentId String
+  userId     String
+  parentId   String?
+  createdAt  DateTime @default(now())
+
+  document Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id])
+  parent   Comment?  @relation("commentThreads", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("commentThreads")
+
+  @@index([documentId, createdAt])
 }
 
 model DocumentCollaborator {

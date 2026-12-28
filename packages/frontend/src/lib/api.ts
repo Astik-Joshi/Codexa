@@ -87,6 +87,11 @@ export const api = {
         }
       }>(`/api/workspaces/${id}`),
     delete: (id: string) => request<{ deleted: boolean }>(`/api/workspaces/${id}`, { method: "DELETE" }),
+    share: (workspaceId: string, body: { email: string; role: "view" | "edit" | "admin" }) =>
+      request<{ success: boolean }>(`/api/workspaces/${workspaceId}/share`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
   },
   documents: {
     listByWorkspace: (workspaceId: string) =>
@@ -108,12 +113,24 @@ export const api = {
         body: JSON.stringify({ title }),
       }),
     delete: (id: string) => request<{ deleted: boolean }>(`/api/documents/${id}`, { method: "DELETE" }),
+    getComments: (id: string) =>
+      request<{ comments: Array<{ id: string; userId: string; documentId: string; content: string; createdAt: string; parentId?: string }> }>(`/api/documents/${id}/comments`),
+    createComment: (id: string, body: { content: string; parentId?: string }) =>
+      request<{ comment: { id: string; userId: string; documentId: string; content: string; createdAt: string; parentId?: string } }>(`/api/documents/${id}/comments`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
   },
   executions: {
-    run: async (body: { language: string; code: string; timeoutMs?: number }) => {
+    run: async (body: { language: string; code: string; stdin?: string; timeoutMs?: number; memoryMb?: number }) => {
+      const token = getStoredToken()
+      const headers: Record<string, string> = { "Content-Type": "application/json" }
+      if (token) {
+        headers.Authorization = `Bearer ${token}`
+      }
       const res = await fetch(`${EXECUTION_BASE}/execute`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify(body),
       })
       const json = (await res.json()) as ApiResponse<{

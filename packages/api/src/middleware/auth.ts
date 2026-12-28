@@ -17,6 +17,13 @@ export interface AuthenticatedRequest extends Request {
 export type TokenRevocationChecker = (tokenId: string) => Promise<boolean>
 
 export function createAuthenticateJwt(isTokenRevoked?: TokenRevocationChecker) {
+  const jwtSecret = process.env.JWT_SECRET
+  if (!jwtSecret) {
+    // Fail fast at middleware construction: a server without a configured
+    // secret must never come up, and per-request 401s would mask the cause.
+    throw new Error("JWT_SECRET is not configured")
+  }
+
   return async (
     req: AuthenticatedRequest,
     _res: Response,
@@ -35,8 +42,7 @@ export function createAuthenticateJwt(isTokenRevoked?: TokenRevocationChecker) {
         return
       }
 
-      const secret = process.env.JWT_SECRET || "dev-jwt-secret"
-      const decoded = jwt.verify(token, secret) as {
+      const decoded = jwt.verify(token, jwtSecret) as {
         userId?: string
         id?: string
         email?: string

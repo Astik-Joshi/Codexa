@@ -90,14 +90,36 @@ export const memberIdSchema = z.object({
 // Code Execution Schemas
 // ==========================================
 
+export const EXECUTION_LANGUAGES = ["javascript", "typescript", "python"] as const
+export const EXECUTION_CODE_MAX_LENGTH = 100_000
+export const EXECUTION_TIMEOUT_MS_MIN = 500
+export const EXECUTION_TIMEOUT_MS_MAX = 15_000
+export const EXECUTION_MEMORY_MB_MIN = 64
+export const EXECUTION_MEMORY_MB_MAX = 512
+
 export const executeCodeSchema = z.object({
-  language: z.enum(["javascript", "python", "typescript", "go", "rust"]),
-  code: z.string().min(1, "Code is required"),
+  language: z.enum(EXECUTION_LANGUAGES),
+  code: z
+    .string()
+    .min(1, "Code is required")
+    .max(EXECUTION_CODE_MAX_LENGTH, `Code must be at most ${EXECUTION_CODE_MAX_LENGTH} characters`),
   documentId: z.string().uuid("Invalid document ID").optional(),
   version: z.string().optional(),
-  stdin: z.string().optional(),
-  timeout: z.number().int().positive().optional().default(5000),
-  memoryLimit: z.number().int().positive().optional().default(256),
+  stdin: z.string().max(10_000, "stdin must be at most 10000 characters").optional(),
+  timeoutMs: z
+    .number()
+    .int()
+    .min(EXECUTION_TIMEOUT_MS_MIN)
+    .max(EXECUTION_TIMEOUT_MS_MAX)
+    .optional()
+    .default(5000),
+  memoryMb: z
+    .number()
+    .int()
+    .min(EXECUTION_MEMORY_MB_MIN)
+    .max(EXECUTION_MEMORY_MB_MAX)
+    .optional()
+    .default(256),
 })
 
 export const cancelExecutionSchema = z.object({

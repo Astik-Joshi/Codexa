@@ -7,6 +7,9 @@ import { ConflictError, NotFoundError, UnauthorizedError } from "../utils/errors
 
 const REFRESH_TTL_SECONDS = 30 * 24 * 60 * 60 // 30 days
 const ACCESS_TTL_SECONDS = 15 * 60 // 15 minutes
+const DEFAULT_BCRYPT_SALT_ROUNDS = 12
+const MIN_SALT_ROUNDS = 10
+const MAX_SALT_ROUNDS = 15
 
 export interface AuthTokens {
   accessToken: string
@@ -20,11 +23,30 @@ export class AuthService {
   ) {}
 
   private getAccessSecret(): string {
-    return process.env.JWT_SECRET || "dev-jwt-secret"
+    const secret = process.env.JWT_SECRET
+    if (!secret) {
+      throw new Error("JWT_SECRET is not configured")
+    }
+    return secret
   }
 
   private getRefreshSecret(): string {
-    return process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET || "dev-refresh-secret"
+    const secret = process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET
+    if (!secret) {
+      throw new Error("JWT_REFRESH_SECRET (or JWT_SECRET) is not configured")
+    }
+    return secret
+  }
+
+  private getSaltRounds(): number {
+    const parsed = Number(process.env.BCRYPT_SALT_ROUNDS)
+    if (!Number.isInteger(parsed)) {
+      return DEFAULT_BCRYPT_SALT_ROUNDS
+    }
+    if (parsed < MIN_SALT_ROUNDS || parsed > MAX_SALT_ROUNDS) {
+      return DEFAULT_BCRYPT_SALT_ROUNDS
+    }
+    return parsed
   }
 
   private async issueTokens(user: {
@@ -58,7 +80,7 @@ export class AuthService {
       throw new ConflictError("Email is already registered", "EMAIL_EXISTS")
     }
 
-    const passwordHash = await bcrypt.hash(input.password, 12)
+    const passwordHash = await bcrypt.hash(input.password, this.getSaltRounds())
     const user = await this.prisma.user.create({
       data: {
         email: input.email,

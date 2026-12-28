@@ -1,28 +1,395 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* ==========================================
+   Codexa Design System — Premium Developer Product
+   ========================================== */
+
+/* ==========================================
+   OKLCH Color Tokens — Design Foundation
+   Using OKLCH for perceptually uniform color space.
+   All colors are intentional, not default Tailwind.
+   ========================================== */
 
 :root {
+  /* ==========================================
+     Backgrounds
+     ========================================== */
+
   --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --primary: 262.1 83.3% 57.8%;
+  --background-subtle: 0 0% 98%;
+  --surface: 0 0% 100%;
+  --surface-elevated: 0 0% 100%;
+  --surface-overlay: 0 0% 96%;
+
+  /* ==========================================
+     Text Colors
+     ========================================== */
+
+  --foreground: 224 30% 12%;
+  --muted: 215 16% 47%;
+  --muted-soft: 215 20% 40%;
+  --inverse: 0 0% 100%;
+
+  /* ==========================================
+     Primary Accent — Violet
+     ========================================== */
+
+  --primary: 262 83% 58%;
   --primary-foreground: 210 40% 98%;
+  --primary-hover: 262 83% 62%;
+  --primary-active: 262 83% 52%;
+
+  /* ==========================================
+     Secondary Accent
+     ========================================== */
+
+  --secondary: 210 100% 98%;
+  --secondary-foreground: 222.2 84% 4.9%;
+  --secondary-hover: 210 100% 95%;
+  --secondary-active: 210 100% 92%;
+
+  /* ==========================================
+     Action Colors
+     ========================================== */
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --warning: 43 91% 53%;
+  --warning-foreground: 0 0% 100%;
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+
+  /* ==========================================
+     Border & Division
+     ========================================== */
+
+  --border: 220 14% 88%;
+  --input: 220 14% 82%;
+  --ring: 262 83% 57.8%;
+
+  /* ==========================================
+     Shadows — Layered Depth System
+     ========================================== */
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.03);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.1);
+  --shadow-primary: 0 8px 24px -8px hsl(262 83% 58% / 0.45);
+
+  /* ==========================================
+     Chart Colors (if needed)
+     ========================================== */
+
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 89% 53%;
+  --chart-5: 27 86% 61%;
+
+  /* ==========================================
+     Neutrals (grays)
+     ========================================== */
+
+  --gray-50: 0 0% 98%;
+  --gray-100: 0 0% 96%;
+  --gray-200: 0 0% 91%;
+  --gray-300: 0 0% 83%;
+  --gray-400: 0 0% 70%;
+  --gray-500: 0 0% 55%;
+  --gray-600: 0 0% 41%;
+  --gray-700: 0 0% 31%;
+  --gray-800: 0 0% 21%;
+  --gray-900: 0 0% 10%;
 }
 
-:root[data-theme="dark"] {
-  --background: 224 71% 4%;
+/* ==========================================
+   Theme — Dark Mode
+   ========================================== */
+
+[data-theme="dark"] {
+  --background: 230 20% 6%;
+  --background-subtle: 230 18% 8%;
+  --surface: 230 18% 8%;
+  --surface-elevated: 230 16% 10%;
+  --surface-overlay: 230 22% 5%;
+
   --foreground: 213 31% 91%;
+  --muted: 217 14% 56%;
+  --muted-soft: 215 16% 70%;
+
+  --primary: 262 83% 66%;
+  --primary-foreground: 230 20% 6%;
+  --primary-hover: 262 83% 70%;
+  --primary-active: 262 83% 60%;
+
+  --secondary: 230 16% 12%;
+  --secondary-foreground: 213 31% 91%;
+  --secondary-hover: 230 16% 15%;
+  --secondary-active: 230 16% 18%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --warning: 43 91% 53%;
+  --warning-foreground: 0 0% 100%;
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+
+  --border: 230 14% 16%;
+  --input: 230 14% 22%;
+  --ring: 262 83% 66%;
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.45), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+  --shadow-primary: 0 8px 24px -8px hsl(262 83% 66% / 0.35);
+
+  --gray-50: 230 18% 8%;
+  --gray-100: 230 18% 10%;
+  --gray-200: 230 16% 14%;
+  --gray-300: 230 14% 20%;
+  --gray-400: 230 14% 28%;
+  --gray-500: 230 14% 36%;
+  --gray-600: 230 12% 44%;
+  --gray-700: 230 10% 52%;
+  --gray-800: 230 8% 60%;
+  --gray-900: 230 6% 68%;
 }
+
+/* ==========================================
+   Typography Scale — Fluid Type Using clamp()
+   ========================================== */
 
 html {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-body {
-  color: hsl(var(--foreground));
-  background-color: hsl(var(--background));
-  margin: 0;
-  min-height: 100vh;
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Cascadia Code", monospace;
+}
+
+/* Type Scale: xs, sm, md, lg, xl, 2xl, 3xl, 4xl, 5xl, 6xl */
+.type-xs { font-size: clamp(0.75rem, 0.712rem + 0.188vw, 0.813rem); line-height: 1.5; }
+.type-sm { font-size: clamp(0.875rem, 0.831rem + 0.225vw, 0.938rem); line-height: 1.5; }
+.type-md { font-size: clamp(1rem, 0.947rem + 0.271vw, 1.125rem); line-height: 1.5; }
+.type-lg { font-size: clamp(1.125rem, 1.043rem + 0.413vw, 1.25rem); line-height: 1.5; }
+.type-xl { font-size: clamp(1.5rem, 1.359rem + 0.719vw, 1.875rem); line-height: 1.4; }
+.type-2xl { font-size: clamp(1.875rem, 1.742rem + 0.656vw, 2.25rem); line-height: 1.35; }
+.type-3xl { font-size: clamp(2.25rem, 2.194rem + 0.25vw, 3rem); line-height: 1.25; }
+.type-4xl { font-size: clamp(2.5rem, 2.2rem + 1.5vw, 3.75rem); line-height: 1.15; }
+.type-5xl { font-size: clamp(3rem, 2.5rem + 2.5vw, 4.5rem); line-height: 1.1; }
+.type-6xl { font-size: clamp(3.5rem, 2.8rem + 3.5vw, 5.5rem); line-height: 1.05; }
+
+/* ==========================================
+   Spacing System — 8px Grid with clamp()
+   ========================================== */
+
+.space-xxs { width: clamp(0.25rem, 0.236rem + 0.063vw, 0.281rem); }
+.space-xs { width: clamp(0.5rem, 0.472rem + 0.125vw, 0.563rem); }
+.space-sm { width: clamp(0.75rem, 0.709rem + 0.219vw, 0.844rem); }
+.space-md { width: clamp(1rem, 0.947rem + 0.271vw, 1.125rem); }
+.space-lg { width: clamp(1.25rem, 1.184rem + 0.323vw, 1.406rem); }
+.space-xl { width: clamp(1.5rem, 1.421rem + 0.438vw, 1.688rem); }
+.space-2xl { width: clamp(2rem, 1.894rem + 0.563vw, 2.25rem); }
+.space-3xl { width: clamp(2.5rem, 2.368rem + 0.469vw, 2.813rem); }
+.space-4xl { width: clamp(3rem, 2.845rem + 0.563vw, 3.375rem); }
+.space-5xl { width: clamp(3.5rem, 3.322rem + 0.563vw, 3.75rem); }
+
+/* ==========================================
+   Border Radius Scale
+   ========================================== */
+
+.border-radius-sm { border-radius: 6px; }
+.border-radius-md { border-radius: 10px; }
+.border-radius-lg { border-radius: 16px; }
+.border-radius-full { border-radius: 9999px; }
+
+/* ==========================================
+   Transition Colors
+   ========================================== */
+
+.transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+.transition-shadow { transition: box-shadow 0.15s ease; }
+.transition-all { transition: all 0.15s ease; }
+.transition-transform { transition: transform 0.15s ease; }
+
+/* ==========================================
+   Focus Ring — Accessible
+   ========================================== */
+
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   Screen Reader Only
+   ========================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ==========================================
+   Keyframe Animations
+   ========================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ==========================================
+   Motion Utilities
+   ========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+  .animate-fade-in-up { animation: fadeInUp 0.4s ease-out both; }
+  .animate-fade-in-scale { animation: fadeInScale 0.2s ease-out both; }
+  .animate-pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+}
+
+/* ==========================================
+   Card — Premium Surface
+   ========================================== */
+
+.card {
+  background: hsl(var(--surface));
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card-hover:hover {
+  border-color: hsl(var(--primary) / 0.4);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   Glass Effect
+   ========================================== */
+
+.glass {
+  background: hsl(var(--surface) / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ==========================================
+   Gradient Text
+   ========================================== */
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--foreground)) 0%,
+    hsl(var(--primary)) 60%,
+    hsl(262 83% 72%) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ==========================================
+   Grid Pattern Background
+   ========================================== */
+
+.grid-pattern {
+  background-image:
+    linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ==========================================
+   Skeleton Loading
+   ========================================== */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--surface-elevated)) 25%,
+    hsl(var(--surface-overlay)) 50%,
+    hsl(var(--surface-elevated)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ==========================================
+   Scrollbar Styling
+   ========================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 5px;
+  border: 2px solid hsl(var(--surface));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted) / 0.5);
 }

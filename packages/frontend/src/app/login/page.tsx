@@ -28,53 +28,54 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117] text-[#e6edf3] flex items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-lg border border-[#30363d] bg-[#161b22] p-6">
-        <h1 className="text-xl font-semibold text-white">Sign in to Codexa</h1>
-        <p className="mt-1 text-sm text-[#8b949e]">Enter your credentials to access workspaces.</p>
+    <main className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
+      <div className="w-full max-w-sm rounded-lg border border-border bg-background p-6">
+        <h1 className="text-xl font-semibold text-foreground">Sign in to Codexa</h1>
+        <p className="mt-1 text-sm text-[hsl(var(--muted-soft))]">Enter your credentials to access workspaces.</p>
 
         {error && (
-          <div className="mt-4 rounded-md border border-[#f85149]/40 bg-[#f85149]/10 px-3 py-2 text-xs text-[#f85149]">
+          <div className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#8b949e] mb-1">Email</label>
+            <label className="block text-xs font-medium text-[hsl(var(--muted-soft))] mb-1">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md border border-[#30363d] bg-[#0d1117] px-3 py-2 text-sm text-white focus:border-[#58a6ff] focus:outline-none"
+              className="w-full rounded-md border border-border px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
               placeholder="dev@codexa.dev"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#8b949e] mb-1">Password</label>
+            <label className="block text-xs font-medium text-[hsl(var(--muted-soft))] mb-1">Password</label>
             <input
               type="password"
               required
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-[#30363d] bg-[#0d1117] px-3 py-2 text-sm text-white focus:border-[#58a6ff] focus:outline-none"
+              className="w-full rounded-md border border-border px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
               placeholder="••••••••"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-md bg-[#238636] py-2 text-sm font-medium text-white hover:bg-[#2ea043] disabled:opacity-50 transition-colors"
+            className="w-full rounded-md bg-primary py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50 transition-colors"
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>
+
         </form>
 
-        <p className="mt-4 text-center text-xs text-[#8b949e]">
+        <p className="mt-4 text-center text-sm text-[hsl(var(--muted-soft))]">
           New to Codexa?{" "}
-          <Link href="/register" className="text-[#58a6ff] hover:underline">
+          <Link href="/register" className="text-primary hover:underline">
             Create an account
           </Link>
         </p>

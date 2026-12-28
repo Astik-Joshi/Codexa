@@ -29,65 +29,65 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0d1117] text-[#e6edf3] flex items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-lg border border-[#30363d] bg-[#161b22] p-6">
-        <h1 className="text-xl font-semibold text-white">Create Codexa account</h1>
-        <p className="mt-1 text-sm text-[#8b949e]">Start collaborating in real-time workspaces.</p>
+    <main className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
+      <div className="w-full max-w-sm rounded-lg border border-border bg-background p-6">
+        <h1 className="text-xl font-semibold text-background">Create an Account</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Join Codexa and start collaborating.</p>
 
         {error && (
-          <div className="mt-4 rounded-md border border-[#f85149]/40 bg-[#f85149]/10 px-3 py-2 text-xs text-[#f85149]">
+          <div className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#8b949e] mb-1">Name</label>
+            <label className="block text-xs font-medium text-muted-foreground mb-1">Name</label>
             <input
               type="text"
               required
-              minLength={2}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-md border border-[#30363d] bg-[#0d1117] px-3 py-2 text-sm text-white focus:border-[#58a6ff] focus:outline-none"
-              placeholder="Ada Lovelace"
+              className="w-full rounded-md border border-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+              placeholder="Astik Joshi"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#8b949e] mb-1">Email</label>
+            <label className="block text-xs font-medium text-muted-foreground mb-1">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md border border-[#30363d] bg-[#0d1117] px-3 py-2 text-sm text-white focus:border-[#58a6ff] focus:outline-none"
-              placeholder="ada@codexa.dev"
+              className="w-full rounded-md border border-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+              placeholder="dev@codexa.dev"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#8b949e] mb-1">Password</label>
+            <label className="block text-xs font-medium text-muted-foreground mb-1">Password</label>
             <input
               type="password"
               required
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-[#30363d] bg-[#0d1117] px-3 py-2 text-sm text-white focus:border-[#58a6ff] focus:outline-none"
-              placeholder="At least 8 characters"
+              className="w-full rounded-md border border-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
+              placeholder="••••••••"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-md bg-[#238636] py-2 text-sm font-medium text-white hover:bg-[#2ea043] disabled:opacity-50 transition-colors"
+            className="w-full rounded-md bg-success py-2 text-sm font-medium text-success-foreground hover:bg-success/90 disabled:opacity-50 transition-colors"
           >
             {loading ? "Creating account..." : "Create account"}
           </button>
+
         </form>
 
-        <p className="mt-4 text-center text-xs text-[#8b949e]">
+        <p className="mt-4 text-center text-xs text-muted-foreground">
           Already have an account?{" "}
-          <Link href="/login" className="text-[#58a6ff] hover:underline">
+          <Link href="/login" className="text-primary hover:underline">
             Sign in
           </Link>
         </p>
