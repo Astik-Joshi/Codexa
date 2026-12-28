@@ -4,3 +4,14 @@ packages:
   - packages/collaboration
   - packages/execution
   - packages/shared
+
+onlyBuiltDependencies:
+  - "@prisma/client"
+  - "@prisma/engines"
+  - better-sqlite3
+  - cpu-features
+  - esbuild
+  - prisma
+  - protobufjs
+  - sharp
+  - ssh2
